@@ -11,10 +11,10 @@ npm ci --cache /tmp/aiws-npm-cache --ignore-scripts --no-audit --no-fund
 npm run lint
 npm test
 npm run build
-python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+python3 -m http.server 3000 --bind 127.0.0.1 --directory dist
 ```
 
-The static server supports page inspection only. Checkout and verification require Netlify's server functions and secure environment configuration. A static server must never be treated as proof that production fulfillment works. `npm run lint` performs JavaScript syntax and HTML document-language checks, not an ESLint ruleset. `npm test` uses Node's test runner, mock Paddle responses and lightweight client DOM simulations; it is not a browser test.
+The static server supports page inspection and the email-draft inquiry mode. Checkout and verification require Netlify's server functions and secure environment configuration. A static server must never be treated as proof that production fulfillment works. `npm run lint` performs JavaScript syntax and HTML document-language checks, not an ESLint ruleset. `npm test` uses Node's test runner, mock Paddle responses and lightweight client DOM simulations; it is not a browser test.
 
 Netlify builds the explicit public-file allowlist into `dist/` and separately bundles `netlify/functions/`. Never publish the checkout root: it contains server code and could contain local configuration. Do not put private variables in build-time JavaScript replacements or public files.
 
